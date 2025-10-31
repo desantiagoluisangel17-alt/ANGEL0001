@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CETis 47 — Donde nace la chispa</title>
+  <meta name="description" content="CETis 47 — Formación técnica y humana: programación, electrónica, administración y más. Ven a descubrir tu pasión.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <!-- 🪶 Carrusel de portada -->
+  <section class="carrusel">
+    <div class="slides">
+      <div class="slide active" style="background-image:url('foto1.jpg')">
+        <div class="caption">Donde nacen las ideas</div>
+      </div>
+      <div class="slide" style="background-image:url('foto2.jpg')">
+        <div class="caption">El arte y la técnica se encuentran</div>
+      </div>
+      <div class="slide" style="background-image:url('foto3.jpg')">
+        <div class="caption">El cuervo observa, el talento despierta</div>
+      </div>
+      <div class="slide" style="background-image:url('foto4.jpg')">
+        <div class="caption">Los talleres dan forma a los sueños</div>
+      </div>
+      <div class="slide" style="background-image:url('foto5.jpg')">
+        <div class="caption">Aquí nace la inspiración</div>
+      </div>
+      <div class="slide" style="background-image:url('foto6.jpg')">
+        <div class="caption">Aprender, crear, volar</div>
+      </div>
+      <div class="slide" style="background-image:url('foto7.jpg')">
+        <div class="caption">CETis 47 — Donde nacen las ideas</div>
+      </div>
+    </div>
+
+    <!-- Flechas -->
+    <div class="flecha izq" onclick="mover(-1)">&#10094;</div>
+    <div class="flecha der" onclick="mover(1)">&#10095;</div>
+  </section>
+
+  <!-- 🌈 CONTENEDOR PRINCIPAL -->
+  <div class="shell">
+
+    <!-- 🔥 ENCABEZADO HERO -->
+    <header class="hero">
+      <div class="logo">47</div>
+      <div class="titlewrap">
+        <h1>CETis 47 — Donde nace la chispa</h1>
+        <p class="lead">Un espacio para aprender, crear y transformar ideas en proyectos reales. Educación técnica con espíritu creativo.</p>
+      </div>
+
+      <!-- 💫 Blobs animados flotantes -->
+      <div class="blobs">
+        <div class="blob one"></div>
+        <div class="blob two"></div>
+        <div class="blob three"></div>
+      </div>
+    </header>
+
+    <!-- 🚀 MENÚ -->
+    <nav>
+      <div class="navlinks">
+        <a href="index.html">Inicio</a>
+        <a href="oferta.html">Oferta educativa</a>
+        <a href="proyecto.html">Proyectos</a>
+        <a href="talleres.html">Talleres</a>
+        <a href="contacto.html">Contacto</a>
+      </div>
+      <form class="search-form" onsubmit="event.preventDefault()">
+        <input type="search" name="q" placeholder="Buscar..." />
+        <button type="submit" class="btn">¡Vamos!</button>
+      </form>
+    </nav>
+
+    <!-- 💡 CONTENIDO PRINCIPAL -->
+    <main>
+      <article id="inicio">
+        <div class="hero-media">
+          <div class="video">
+            <iframe width="100%" height="260" src="https://www.youtube.com/embed/nHifklEeKmA?si=ra7P-oCeVHT5qbXN" title="Video presentación" frameborder="0" allowfullscreen></iframe>
+          </div>
+
+          <aside class="card-cta">
+            <h3>¿Por qué elegirnos?</h3>
+            <p>Formación práctica, docentes con experiencia y espacios para crear proyectos reales. Aprende, experimenta y lánzate a construir tu futuro.</p>
+            <a href="#oferta" class="btn">Explorar carreras</a>
+          </aside>
+        </div>
+
+        <h2>Bienvenido al CETis 47</h2>
+        <p>En CETis 47, la curiosidad se vuelve creación. Aquí no solo terminas la preparatoria: desarrollas proyectos, descubres talentos y te preparas para el mundo real.</p>
+
+        <h3 id="oferta">Oferta educativa</h3>
+        <p>Especialidades técnicas diseñadas para impulsarte en el campo profesional y académico:</p>
+
+        <div class="cards">
+          <div class="card">
+            <h4>Programación</h4>
+            <p>Desarrolla software, domina la lógica y crea soluciones digitales para el futuro.</p>
+          </div>
+          <div class="card">
+            <h4>Electrónica</h4>
+            <p>Explora la robótica, la automatización y el diseño de sistemas electrónicos.</p>
+          </div>
+          <div class="card">
+            <h4>Administración</h4>
+            <p>Aprende gestión, liderazgo y estrategias empresariales para cualquier entorno.</p>
+          </div>
+        </div>
+
+        <h3 id="proyectos">Proyectos y aprendizaje</h3>
+        <p>Los alumnos participan en ferias tecnológicas, exposiciones y desafíos reales. Cada proyecto es una oportunidad para crear algo único.</p>
+
+        <h3 id="aspirante">¿Cómo convertirte en aspirante?</h3>
+        <p>Revisa los requisitos de inscripción, prepara tus documentos y mantente atento a las fechas oficiales. ¡Tu futuro comienza aquí!</p>
+      </article>
+
+      <aside id="talleres">
+        <h3>Talleres y actividades</h3>
+        <ul class="talleres">
+          <li>Escolta</li>
+          <li>Banda de guerra</li>
+          <li>Danza folklórica</li>
+          <li>Ajedrez</li>
+          <li>Lectura</li>
+          <li>Fútbol</li>
+          <li>Música folklórica</li>
+          <li>Robótica</li>
+        </ul>
+
+        <img src="cetis.webp" alt="CETis 47" class="foto">
+
+        <div class="contact-box" id="contacto">
+          <h4>Contacto rápido</h4>
+          <p>Tel: <strong>(XXX) XXX-XXXX</strong><br>
+             Correo: <strong>info@cetis47.edu.mx</strong></p>
+          <a href="#" class="btn">Escríbenos</a>
+        </div>
+      </aside>
+    </main>
+
+    <!-- 🌙 PIE -->
+    <footer>
+      <p>© CETis 47 — Todos los derechos reservados</p>
+      <div class="socials">
+        <a href="#" class="chip">Instagram</a>
+        <a href="#" class="chip">Facebook</a>
+        <a href="#" class="chip">YouTube</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- 🎬 Script del carrusel -->
+  <script>
+    const slides=document.querySelectorAll('.slide');
+    let i=0;
+    let auto=setInterval(()=>mover(1),6000);
+    function mover(dir){
+      slides[i].classList.remove('active');
+      i=(i+dir+slides.length)%slides.length;
+      slides[i].classList.add('active');
+      clearInterval(auto);
+      auto=setInterval(()=>mover(1),6000);
+    }
+  </script>
+</body>
+</html>

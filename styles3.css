@@ -1,0 +1,206 @@
+:root {
+      --bg1: #030311;
+      --bg2: #0a0a18;
+      --glow1: #aab8ff;
+      --glow2: #79baff;
+      --text: #e8edff;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: radial-gradient(circle at 50% 50%, var(--bg2), var(--bg1) 80%);
+      color: var(--text);
+      font-family: "Poppins", sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    canvas#bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      background: transparent;
+    }
+
+    header {
+      text-align: center;
+      z-index: 5;
+      position: relative;
+      padding: 70px 20px 30px;
+    }
+
+    header h1 {
+      font-size: 40px;
+      color: #f4f6ff;
+      text-shadow: 0 0 25px rgba(130,150,255,0.3);
+    }
+
+    header p {
+      font-size: 16px;
+      color: #c4ccff;
+      margin-top: 10px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* 🕳️ Sombras de cuervos */
+    .raven-shadow {
+      position: absolute;
+      background: url('https://upload.wikimedia.org/wikipedia/commons/4/45/Silhouette_of_a_raven_flying.png') no-repeat center/contain;
+      width: 140px;
+      height: 100px;
+      opacity: 0.04;
+      animation: fly 45s linear infinite;
+      z-index: 2;
+    }
+
+    @keyframes fly {
+      0% { transform: translate(-10%, 30%) scale(1) rotate(0deg); }
+      50% { transform: translate(120%, 60%) scale(1.1) rotate(10deg); }
+      100% { transform: translate(-20%, 90%) scale(1) rotate(-5deg); }
+    }
+
+    /* 💡 Proyectos */
+    .projects {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 80px;
+      padding: 60px 20px 100px;
+      position: relative;
+      z-index: 5;
+    }
+
+    .project {
+      position: relative;
+      width: 280px;
+      height: 280px;
+      cursor: pointer;
+      transition: transform 0.6s ease;
+    }
+
+    .project:hover { transform: scale(1.05); }
+
+    .project::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 40% 40%, rgba(120,130,255,0.25), rgba(50,50,90,0.3));
+      clip-path: path("M190 10 Q250 60 220 130 T130 250 Q60 220 40 140 T60 30 Q120 0 190 10 Z");
+      animation: drift 10s ease-in-out infinite;
+      filter: blur(1px);
+      z-index: 1;
+    }
+
+    @keyframes drift {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(3deg) scale(1.03); }
+    }
+
+    .content {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding: 60px 20px;
+      pointer-events: none;
+    }
+
+    .content h2 {
+      font-size: 20px;
+      color: var(--glow1);
+      text-shadow: 0 0 25px rgba(120,160,255,0.4);
+    }
+
+    .content p {
+      margin-top: 10px;
+      font-size: 14px;
+      color: var(--text);
+      opacity: 0.9;
+      text-shadow: 0 0 10px rgba(60,80,160,0.3);
+    }
+
+    /* 💫 Ventana emergente */
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(5, 5, 20, 0.85);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+    }
+
+    .overlay.active { display: flex; animation: fadeIn 0.6s ease forwards; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .popup {
+      background: rgba(20, 20, 50, 0.7);
+      border: 1px solid rgba(120, 140, 255, 0.3);
+      border-radius: 20px;
+      box-shadow: 0 0 40px rgba(120,140,255,0.3);
+      padding: 30px 40px;
+      max-width: 600px;
+      text-align: center;
+      position: relative;
+      color: var(--text);
+      animation: rise 0.8s ease forwards;
+    }
+
+    @keyframes rise {
+      from { transform: scale(0.95) translateY(20px); opacity: 0; }
+      to { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    .popup h2 {
+      color: var(--glow1);
+      text-shadow: 0 0 15px rgba(100,150,255,0.3);
+      margin-bottom: 15px;
+    }
+
+    .popup p {
+      color: #dce2ff;
+      line-height: 1.6;
+      font-size: 15px;
+    }
+
+    .close {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      color: var(--glow2);
+      font-size: 20px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .close:hover { color: var(--text); }
+
+    footer {
+      text-align: center;
+      color: #a3a3c2;
+      font-size: 13px;
+      padding-bottom: 30px;
+      position: relative;
+      z-index: 5;
+    }
+
+    footer a {
+      color: var(--glow2);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    footer a:hover { color: var(--text); }

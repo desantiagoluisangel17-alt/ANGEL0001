@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Donde nacen las ideas — CETis 47</title>
+  <link rel="stylesheet" href="styles3.css" >
+</head>
+
+<body>
+  <canvas id="bg"></canvas>
+
+  <div class="raven-shadow" style="top:15%;animation-delay:0s;"></div>
+  <div class="raven-shadow" style="top:45%;animation-delay:5s;"></div>
+  <div class="raven-shadow" style="top:70%;animation-delay:10s;"></div>
+
+  <header>
+    <h1>Donde nacen las ideas</h1>
+    <p>El arte, la técnica y la curiosidad vuelan juntos.  
+       Aquí, las ideas se forman entre sombras, movimiento y silencio.</p>
+  </header>
+
+  <section class="projects">
+    <div class="project" data-title="Robot de asistencia" data-desc="Proyecto de robótica diseñado para asistir en tareas básicas de movilidad, con sensores de proximidad, reconocimiento de voz y un sistema de IA adaptable. Desarrollado por el área de Robótica e Inteligencia Artificial.">
+      <div class="content"><h2>Robot de asistencia</h2><p>Robótica e Inteligencia Artificial en acción.</p></div>
+    </div>
+
+    <div class="project" data-title="Aplicación contable" data-desc="Software de contabilidad desarrollado con tecnologías de programación web y bases de datos relacionales. Facilita la gestión financiera y los reportes automáticos. Creado por estudiantes de Programación y Contaduría.">
+      <div class="content"><h2>Aplicación contable</h2><p>Automatización financiera para el futuro.</p></div>
+    </div>
+
+    <div class="project" data-title="Eco-cooling" data-desc="Sistema de refrigeración sostenible con reducción de consumo energético del 30%, utilizando refrigerantes ecológicos y control digital. Proyecto del área de Mantenimiento Industrial y Refrigeración.">
+      <div class="content"><h2>Eco-cooling</h2><p>Tecnología verde para un mundo frío.</p></div>
+    </div>
+
+    <div class="project" data-title="Red de lectura digital" data-desc="Plataforma digital que conecta a lectores y creadores del CETis 47. Desarrollada en colaboración entre Programación y Recursos Humanos. Promueve la comunicación y la cultura digital.">
+      <div class="content"><h2>Red de lectura digital</h2><p>Palabras que conectan a toda una comunidad.</p></div>
+    </div>
+  </section>
+
+  <footer>
+    <a href="index.html">Volver al inicio</a> — © CETis 47
+  </footer>
+
+  <div class="overlay" id="overlay">
+    <div class="popup">
+      <span class="close" id="close">&times;</span>
+      <h2 id="popupTitle"></h2>
+      <p id="popupDesc"></p>
+    </div>
+  </div>
+
+  <script>
+    // Fondo animado (niebla)
+    const canvas = document.getElementById('bg');
+    const ctx = canvas.getContext('2d');
+    let w, h, fog;
+
+    function resize() {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+      fog = Array.from({ length: 30 }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 100 + 80,
+        dx: Math.random() * 0.2 - 0.1,
+        dy: Math.random() * 0.2 - 0.1,
+      }));
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, w, h);
+      for (let f of fog) {
+        const grad = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r);
+        grad.addColorStop(0, "rgba(100,120,255,0.05)");
+        grad.addColorStop(1, "rgba(0,0,30,0)");
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fill();
+
+        f.x += f.dx;
+        f.y += f.dy;
+        if (f.x < -f.r) f.x = w + f.r;
+        if (f.y < -f.r) f.y = h + f.r;
+        if (f.x > w + f.r) f.x = -f.r;
+        if (f.y > h + f.r) f.y = -f.r;
+      }
+      requestAnimationFrame(draw);
+    }
+
+    resize();
+    draw();
+    window.addEventListener('resize', resize);
+
+    // Popup interactivo
+    const overlay = document.getElementById("overlay");
+    const popupTitle = document.getElementById("popupTitle");
+    const popupDesc = document.getElementById("popupDesc");
+    const close = document.getElementById("close");
+
+    document.querySelectorAll(".project").forEach(project => {
+      project.addEventListener("click", () => {
+        popupTitle.textContent = project.dataset.title;
+        popupDesc.textContent = project.dataset.desc;
+        overlay.classList.add("active");
+      });
+    });
+
+    close.addEventListener("click", () => overlay.classList.remove("active"));
+    overlay.addEventListener("click", e => {
+      if (e.target === overlay) overlay.classList.remove("active");
+    });
+  </script>
+</body>
+</html>

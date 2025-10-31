@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oferta Educativa — CETis 47</title>
+  <link rel="stylesheet" href="styles2.css">
+</head>
+
+<body>
+  <!-- 🎞 Fondo animado -->
+  <canvas id="bg"></canvas>
+
+  <div class="page-content">
+    <header>
+      <h1>Oferta Educativa CETis 47</h1>
+      <p>Cada especialidad es una corriente viva de creatividad técnica, una forma fluida de transformar conocimiento en arte.</p>
+    </header>
+
+    <section class="fluid-section">
+      <div class="specialty" style="--delay:0;">
+        <h2>Programación</h2>
+        <p>La lógica se convierte en arte digital.</p>
+        <div class="extra-info">
+          <p>Aprende a programar, desarrollar software, sitios web y proyectos tecnológicos que respondan a tus ideas. Domina lenguajes, algoritmos y creatividad digital.</p>
+        </div>
+      </div>
+
+      <div class="specialty" style="--delay:1;">
+        <h2>Contaduría</h2>
+        <p>Los números como herramienta creativa.</p>
+        <div class="extra-info">
+          <p>Aprende a analizar, administrar y proyectar el futuro económico de una organización con precisión, estrategia y responsabilidad.</p>
+        </div>
+      </div>
+
+      <div class="specialty" style="--delay:2;">
+        <h2>Inteligencia Artificial</h2>
+        <p>El pensamiento se vuelve código.</p>
+        <div class="extra-info">
+          <p>Entrena modelos, analiza datos y crea sistemas que aprenden. Explora el futuro tecnológico con ética y curiosidad científica.</p>
+        </div>
+      </div>
+
+      <div class="specialty" style="--delay:3;">
+        <h2>Robótica</h2>
+        <p>Cuando el arte cobra movimiento.</p>
+        <div class="extra-info">
+          <p>Combina mecánica, electrónica y programación para construir máquinas que sienten, actúan y crean junto a ti.</p>
+        </div>
+      </div>
+
+      <div class="specialty" style="--delay:4;">
+        <h2>Recursos Humanos</h2>
+        <p>El arte de comprender personas.</p>
+        <div class="extra-info">
+          <p>Aprende liderazgo, comunicación y desarrollo personal. Gestiona equipos y crea espacios de crecimiento humano y profesional.</p>
+        </div>
+      </div>
+
+      <div class="specialty" style="--delay:5;">
+        <h2>Refrigeración</h2>
+        <p>Controlar el clima es un arte técnico.</p>
+        <div class="extra-info">
+          <p>Domina los principios de termodinámica, mantenimiento y eficiencia energética. Una carrera precisa y vital para la industria.</p>
+        </div>
+      </div>
+
+      <div class="specialty" style="--delay:6;">
+        <h2>Mantenimiento Industrial</h2>
+        <p>La armonía de la maquinaria.</p>
+        <div class="extra-info">
+          <p>Aprende a mantener, reparar y optimizar sistemas industriales. Sé la mente que mantiene el corazón tecnológico latiendo.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <a href="index.html" class="btn">Volver al inicio</a>
+      <p>© CETis 47 — Donde la técnica fluye con arte.</p>
+    </footer>
+  </div>
+
+  <!-- 🌊 Fondo animado -->
+  <script>
+    const canvas = document.getElementById('bg');
+    const ctx = canvas.getContext('2d');
+    let width, height, particles;
+
+    function resize() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+      particles = Array.from({ length: 25 }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 3 + 1,
+        d: Math.random() * 0.5 + 0.2
+      }));
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, width, height);
+      ctx.fillStyle = 'rgba(255,255,255,0.05)';
+      ctx.beginPath();
+      for (let p of particles) {
+        ctx.moveTo(p.x, p.y);
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      }
+      ctx.fill();
+      update();
+    }
+
+    function update() {
+      for (let p of particles) {
+        p.y -= p.d;
+        if (p.y < 0) p.y = height;
+      }
+    }
+
+    function animate() {
+      draw();
+      requestAnimationFrame(animate);
+    }
+
+    window.addEventListener('resize', resize);
+    resize();
+    animate();
+
+    // 🎨 Interactividad de las especialidades
+    document.querySelectorAll('.specialty').forEach(el => {
+      el.addEventListener('click', () => {
+        el.classList.toggle('active');
+      });
+    });
+  </script>
+</body>
+</html>

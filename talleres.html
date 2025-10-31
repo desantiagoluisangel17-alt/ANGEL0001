@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>El nido del talento — CETis 47</title>
+  <link rel="stylesheet" href="styles4.css">
+</head>
+<body>
+  <header>
+    <h1>El nido del talento</h1>
+    <p>Explora los talleres del CETis 47. Cada uno representa disciplina, cultura y creatividad.</p>
+  </header>
+
+  <div class="mural-wrap" id="wrap">
+    <section class="mural" id="mural">
+      <div class="panel escolta" data-title="Escolta" data-info="Disciplina, honor y compromiso institucional. 
+      Actividades: formación de escolta, práctica de movimientos, participación en actos cívicos y concursos interescolares.
+      Horario: sábados de 8:00 a.m. a 1:00 p.m.">
+        <div class="meta"><h2>Escolta</h2><p>Honor y disciplina al servicio de la institución.</p></div>
+      </div>
+
+      <div class="panel banda" data-title="Banda de guerra" data-info="Coordinación y ritmo al servicio del espíritu cívico. 
+      Actividades: ensayos de marchas, práctica con tambores y cornetas, presentaciones en eventos escolares.
+      Horario: lunes a viernes de 2:00 p.m. a 4:00 p.m.">
+        <div class="meta"><h2>Banda de guerra</h2><p>Ritmo y trabajo en equipo que marcan el paso.</p></div>
+      </div>
+
+      <div class="panel danza" data-title="Danza folklórica" data-info="Rescate de nuestras raíces a través del movimiento. 
+      Actividades: práctica de coreografías regionales, montaje de presentaciones y festivales culturales.
+      Horario: sábados de 8:00 a.m. a 1:00 p.m.">
+        <div class="meta"><h2>Danza folklórica</h2><p>Tradición y expresión en cada paso.</p></div>
+      </div>
+
+      <div class="panel ajedrez" data-title="Ajedrez" data-info="Desarrollo del pensamiento lógico y estratégico. 
+      Actividades: partidas de práctica, torneos internos, análisis de jugadas y estrategias.
+      Horario: martes y jueves de 3:00 p.m. a 5:00 p.m.">
+        <div class="meta"><h2>Ajedrez</h2><p>Estrategia, concentración y mente fría.</p></div>
+      </div>
+
+      <div class="panel lectura" data-title="Lectura" data-info="Fomento al hábito lector y la interpretación crítica. 
+      Actividades: círculos de lectura, análisis de textos, escritura creativa.
+      Horario: miércoles y viernes de 2:30 p.m. a 4:00 p.m.">
+        <div class="meta"><h2>Lectura</h2><p>La palabra como refugio y aprendizaje.</p></div>
+      </div>
+
+      <div class="panel futbol" data-title="Fútbol" data-info="Fortalecimiento físico y trabajo en equipo. 
+      Actividades: entrenamiento técnico, partidos amistosos y torneos intercolegiales.
+      Horario: lunes, miércoles y viernes de 3:00 p.m. a 5:00 p.m.">
+        <div class="meta"><h2>Fútbol</h2><p>Fuerza, técnica y compañerismo en la cancha.</p></div>
+      </div>
+
+      <div class="panel musica" data-title="Música folklórica" data-info="Interpretación de piezas tradicionales con instrumentos regionales. 
+      Actividades: práctica instrumental, ensayos de conjunto, presentaciones en eventos.
+      Horario: sábados de 8:00 a.m. a 1:00 p.m.">
+        <div class="meta"><h2>Música folklórica</h2><p>Raíces que suenan y unen.</p></div>
+      </div>
+
+      <div class="panel robotica" data-title="Robótica" data-info="Aplicación de conocimientos tecnológicos para la creación de prototipos. 
+      Actividades: diseño, electrónica básica, programación y competencias.
+      Horario: lunes a viernes de 1:00 p.m. a 3:00 p.m.">
+        <div class="meta"><h2>Robótica</h2><p>Innovación y creatividad en acción.</p></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="overlay" id="overlay">
+    <div class="popup">
+      <span class="close" id="close">✕</span>
+      <h2 id="popupTitle"></h2>
+      <p id="popupDesc"></p>
+    </div>
+  </div>
+
+  <script>
+    const mural=document.getElementById("mural");
+    const wrap=document.getElementById("wrap");
+    let offset=0,dir=1,last=performance.now(),paused=0,user=false;
+    const speed=0.008; // velocidad reducida (más lenta)
+    function bounds(){return{min:Math.min(0,wrap.clientWidth-mural.scrollWidth-120),max:0};}
+    function setOffset(x){const b=bounds();offset=Math.max(b.min-40,Math.min(b.max+40,x));mural.style.transform=`translateX(${offset}px)`;}
+    function loop(t){const dt=Math.min(60,t-last);last=t;if(!user&&t>paused){offset+=dir*speed*dt*30;const b=bounds();if(offset>b.max){dir=-1;paused=t+1000;}if(offset<b.min){dir=1;paused=t+1000;}setOffset(offset);}requestAnimationFrame(loop);}requestAnimationFrame(loop);
+    let down=false,sx=0,so=0;
+    mural.addEventListener("pointerdown",e=>{down=true;user=true;sx=e.clientX;so=offset;mural.setPointerCapture(e.pointerId)});
+    mural.addEventListener("pointermove",e=>{if(!down)return;setOffset(so+(e.clientX-sx));});
+    mural.addEventListener("pointerup",e=>{down=false;user=false;paused=performance.now()+1200;mural.releasePointerCapture(e.pointerId)});
+    wrap.addEventListener("wheel",e=>{if(Math.abs(e.deltaX)>0||e.shiftKey){user=true;offset-= (e.deltaY||e.deltaX)*0.8;setOffset(offset);paused=performance.now()+1000;e.preventDefault()}},{passive:false});
+
+    // Popup
+    const overlay=document.getElementById("overlay");
+    const title=document.getElementById("popupTitle");
+    const desc=document.getElementById("popupDesc");
+    document.querySelectorAll(".panel").forEach(p=>{
+      p.addEventListener("click",()=>{
+        title.textContent=p.dataset.title;
+        desc.textContent=p.dataset.info;
+        overlay.classList.add("active");
+        document.body.style.overflow="hidden";
+      });
+    });
+    document.getElementById("close").onclick=()=>{overlay.classList.remove("active");document.body.style.overflow="";}
+    overlay.onclick=e=>{if(e.target===overlay){overlay.classList.remove("active");document.body.style.overflow="";}}
+  </script>
+</body>
+</html>
